@@ -1,15 +1,17 @@
 package edu.lua.soto.actividad1.ui;
-
-import edu.lua.soto.actividad1.process.Switch;
-
+import java.util.Scanner;
 public class CLI {
-    public static void start(){
-        Switch switch_wifi = new Switch();
-        System.out.println("bienvenido al programa");
-        System.out.println("el switch esta"+switch_wifi.isOn());
-        if(switch_wifi.isOn()){
-            System.out.println("deseas apagar el switch");
-        }
-        System.out.println("el switch esta"+switch_wifi.isOn());
+    private Scanner scanner = new Scanner(System.in);
+
+    public int pedirOpcion() {
+        System.out.print("Seleccione un modelo (1-4): ");
+        int opcion = scanner.nextInt();
+        scanner.nextLine(); // LIMPIA el buffer
+        return opcion;
+    }
+
+    public String pedirNombre() {
+        System.out.print("Ingrese su nombre: ");
+        return scanner.nextLine();
     }
 }
